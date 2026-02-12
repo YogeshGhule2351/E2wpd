@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival | Indian Festivals</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(to right, orange, white, green);
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        header a {
+            color: #333;
+            text-decoration: none;
+        }
+        .back-bar {
+            background-color: #333;
+            padding: 10px 20px;
+        }
+        .back-bar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-bar a:hover { color: yellow; }
+        .festival-detail {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .festival-detail h1 {
+            color: darkred;
+            margin-bottom: 20px;
+        }
+        .festival-detail .info {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .festival-detail img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+        .not-found {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .not-found a {
+            color: darkred;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header><a href="main.html">🇮🇳 Indian Festivals Project 🇮🇳</a></header>
+    <div class="back-bar"><a href="main.html">← Back to Festivals</a></div>
+
+    <div id="content" class="festival-detail">
+        <!-- Filled by JavaScript -->
+    </div>
+    <div id="not-found" class="festival-detail not-found" style="display: none;">
+        <p>Festival not found.</p>
+        <a href="main.html">Return to Festivals</a>
+    </div>
+
+    <script>
+        var festivals = {
+            'diwali': {
+                title: 'Diwali – Festival of Lights',
+                info: 'Diwali is one of the biggest festivals in India. It celebrates the victory of light over darkness and good over evil. People light oil lamps (diyas), decorate their homes, share sweets, and enjoy fireworks. It is celebrated by Hindus, Jains, and Sikhs, usually in October or November.',
+                img: 'happy-diwali.png'
+            },
+            'holi': {
+                title: 'Holi – Festival of Colors',
+                info: 'Holi is a spring festival celebrated with colored powder and water. It marks the end of winter and the victory of good over evil. People play with colors, dance, and share sweets like gujiya. It is celebrated mainly in North India and Nepal, in March.',
+                img: 'holi.png'
+            },
+            'ganesh-chaturthi': {
+                title: 'Ganesh Chaturthi',
+                info: 'This festival marks the birth of Lord Ganesha, the elephant-headed god of wisdom and new beginnings. Clay idols of Ganesha are worshipped at home and in public pandals. After several days, the idols are immersed in water (visarjan). It is especially popular in Maharashtra and other states.',
+                img: 'ganesh-chaturthi.png'
+            },
+            'navratri': {
+                title: 'Navratri',
+                info: 'Navratri means "nine nights" and is celebrated in honor of Goddess Durga. People fast, perform Garba and Dandiya dances, and worship the goddess in different forms each day. It is celebrated twice a year; the most popular one is in autumn, before Diwali.',
+                img: 'navratri.png'
+            },
+            'raksha-bandhan': {
+                title: 'Raksha Bandhan',
+                info: 'Raksha Bandhan celebrates the bond between brothers and sisters. Sisters tie a sacred thread (rakhi) on their brother’s wrist, and brothers promise to protect them. Sweets are shared and families come together. It is celebrated across India, usually in August.',
+                img: 'raksha-bandhan.png'
+            },
+            'janmashtami': {
+                title: 'Janmashtami',
+                info: 'Janmashtami celebrates the birth of Lord Krishna. People fast, sing devotional songs, and re-enact scenes from Krishna’s life. In Maharashtra, Dahi Handi is popular—teams form a human pyramid to break a pot of curd hung high. It falls in August or September.',
+                img: 'janmashtami.png'
+            },
+            'makar-sankranti': {
+                title: 'Makar Sankranti',
+                info: 'Makar Sankranti is a harvest festival celebrated when the sun enters Capricorn. People fly kites, take holy dips in rivers, and eat til (sesame) and jaggery sweets. It is known by different names across India—Pongal, Uttarayan, Bihu—and is usually in mid-January.',
+                img: 'makar-sankranti.png'
+            },
+            'pongal': {
+                title: 'Pongal',
+                info: 'Pongal is a South Indian harvest festival, mainly in Tamil Nadu. It lasts four days. The main day involves cooking Pongal (rice and milk dish) in a new pot until it overflows, symbolizing plenty. Cows and the sun are also worshipped during this festival.',
+                img: 'pongal.png'
+            },
+            'onam': {
+                title: 'Onam',
+                info: 'Onam is the harvest festival of Kerala. It marks the homecoming of King Mahabali. People create flower carpets (pookalam), wear new clothes, enjoy Onam sadya (a big feast), and watch snake boat races (Vallamkali). It is celebrated in August or September.',
+                img: 'onam.png'
+            },
+            'baisakhi': {
+                title: 'Baisakhi',
+                info: 'Baisakhi is a major harvest and New Year festival in Punjab. For Sikhs, it also marks the formation of the Khalsa. People visit gurudwaras, take part in processions, and enjoy bhangra and gidda. It is celebrated on 13 or 14 April every year.',
+                img: 'baisakhi.png'
+            },
+            'eid': {
+                title: 'Eid',
+                info: 'Eid is celebrated by Muslims after the holy month of Ramadan (Eid ul-Fitr) or after Hajj (Eid ul-Adha). People offer prayers, wear new clothes, share sweets and meals with family and neighbors, and give to the needy. It is a time of peace and togetherness.',
+                img: 'eid.png'
+            },
+            'christmas': {
+                title: 'Christmas',
+                info: 'Christmas celebrates the birth of Jesus Christ. Christians attend church, decorate Christmas trees, exchange gifts, and share meals. In India, many non-Christians also join in with decorations and sweets. It is celebrated on 25 December.',
+                img: 'christmas.png'
+            }
+        };
+
+        var params = new URLSearchParams(window.location.search);
+        var slug = params.get('festival') || '';
+        var data = festivals[slug];
+
+        if (data) {
+            document.getElementById('content').innerHTML =
+                '<h1>' + data.title + '</h1>' +
+                '<p class="info">' + data.info + '</p>' +
+                '<img src="' + data.img + '" alt="' + data.title + '">';
+            document.title = data.title + ' | Indian Festivals';
+        } else {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('not-found').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
